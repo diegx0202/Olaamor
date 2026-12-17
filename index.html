@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nuestro primer año</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- PORTADA: los textos se cambian en js/main.js (CONFIG) -->
+<section id="portada" class="portada">
+  <h1 id="nombres"></h1>
+  <p id="frase" class="frase"></p>
+  <p id="fecha" class="fecha"></p>
+  <button id="abrir" class="boton">Abrir mi regalo</button>
+</section>
+
+<main id="contenido" hidden>
+  <nav class="menu" aria-label="Secciones">
+    <a href="#carta">Carta</a><a href="#cancion">Canción</a><a href="#recuerdos">Recuerdos</a><a href="#cierre">Cierre</a>
+  </nav>
+
+  <section id="carta">
+    <article class="papel">
+      <h2 id="saludo"></h2>
+      <div id="textoCarta"></div>
+      <p id="firma" class="firma"></p>
+    </article>
+  </section>
+
+  <section id="cancion">
+    <h2>Nuestra canción</h2>
+    <div id="vinilo" class="vinilo"><div id="etiqueta" class="etiqueta"></div></div>
+    <p id="titulo" class="titulo"></p>
+    <div class="controles">
+      <button id="play" class="boton">Reproducir</button>
+      <button id="reiniciar" class="boton claro">Reiniciar</button>
+    </div>
+    <audio id="audio" preload="none"></audio>
+  </section>
+
+  <section id="recuerdos">
+    <h2>Nuestros recuerdos</h2>
+    <div id="galeria" class="galeria"></div>
+  </section>
+
+  <section id="cierre" class="cierre">
+    <p id="fraseFinal" class="frase"></p>
+    <p id="mensajeFinal"></p>
+  </section>
+</main>
+
+<script src="js/main.js"></script>
+</body>
+</html>
