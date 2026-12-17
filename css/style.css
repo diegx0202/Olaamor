@@ -1,1 +1,74 @@
+:root{
+  --crema:#f3ead7; --papel:#faf4e6; --vino:#5c1f2c; --vino-osc:#3e121c;
+  --tinta:#2f1d1a; --oro:#a88652;
+  --textura:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .22  0 0 0 0 .1  0 0 0 .09 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:"Cormorant Garamond",Georgia,"Times New Roman",serif;font-size:1.25rem;line-height:1.7;color:var(--tinta);background:var(--crema) var(--textura);text-align:center}
+section{padding:5rem 1.4rem;max-width:640px;margin:0 auto}
+h1,h2{font-weight:600;color:var(--vino);line-height:1.15}
+h1{font-size:clamp(2.6rem,12vw,4.2rem)}
+h2{font-size:2rem;margin-bottom:1.6rem}
+.frase{font-style:italic;font-size:1.5rem}
+a{color:inherit}
 
+.boton{font:inherit;font-size:1.1rem;padding:.7rem 1.8rem;border:1.5px solid var(--vino);border-radius:2px;background:var(--vino);color:var(--papel);cursor:pointer;transition:background .3s}
+.boton:hover{background:var(--vino-osc)}
+.boton.claro{background:transparent;color:var(--vino)}
+.boton.claro:hover{background:rgba(92,31,44,.08)}
+:focus-visible{outline:3px solid var(--oro);outline-offset:3px}
+
+/* Portada */
+.portada{min-height:100svh;max-width:none;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1.4rem;background:var(--vino) var(--textura);color:var(--papel);transition:opacity .9s,transform .9s}
+.portada h1{color:var(--papel)}
+.portada .fecha{color:var(--oro);letter-spacing:.08em}
+.portada .boton{background:var(--papel);color:var(--vino);border-color:var(--papel);margin-top:1rem}
+.portada .boton:hover{background:var(--crema)}
+.portada.sale{opacity:0;transform:scale(1.04)}
+[hidden]{display:none!important}
+
+/* Menú */
+.menu{position:sticky;top:0;z-index:5;display:flex;justify-content:center;gap:1.3rem;padding:.7rem;background:rgba(243,234,215,.94);border-bottom:1px solid var(--oro);font-size:1.05rem}
+.menu a{text-decoration:none;color:var(--vino)}
+
+/* Carta */
+.papel{background:var(--papel) var(--textura);padding:2.6rem 1.8rem;text-align:left;border:1px solid var(--oro);box-shadow:0 0 0 6px var(--papel),0 0 0 7px var(--oro),0 14px 30px rgba(62,18,28,.18)}
+.papel h2{font-style:italic;font-weight:400}
+.papel p{margin-bottom:1.1rem}
+.firma{text-align:right;font-style:italic;color:var(--vino);margin:1.8rem 0 0!important}
+
+/* Canción */
+.vinilo{width:min(76vw,300px);aspect-ratio:1;margin:0 auto 1.6rem;border-radius:50%;position:relative;
+  background:repeating-radial-gradient(circle,#1b1112 0 2px,#2a1a1c 2px 4px);box-shadow:0 12px 28px rgba(0,0,0,.35);animation:gira 6s linear infinite;animation-play-state:paused}
+.vinilo.girando{animation-play-state:running}
+.vinilo::after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 30deg,transparent 0 40%,rgba(255,255,255,.12) 50%,transparent 60% 90%,rgba(255,255,255,.08) 95%,transparent)}
+.etiqueta{position:absolute;inset:30%;border-radius:50%;background:var(--vino) center/cover;border:3px solid var(--oro);z-index:1}
+.etiqueta::after{content:"";position:absolute;inset:44%;border-radius:50%;background:var(--crema)}
+@keyframes gira{to{transform:rotate(360deg)}}
+.titulo{font-size:1.5rem;font-style:italic;margin-bottom:1.4rem}
+.controles{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap}
+
+/* Recuerdos */
+.galeria{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem 1rem}
+.polaroid{background:#fffdf7;padding:.6rem .6rem 2.4rem;box-shadow:0 6px 16px rgba(62,18,28,.22);transform:rotate(var(--giro,0deg));position:relative}
+.polaroid img{width:100%;aspect-ratio:1;object-fit:cover;display:block;filter:sepia(.18)}
+.polaroid figcaption{position:absolute;left:0;right:0;bottom:.55rem;font-size:1rem;font-style:italic}
+.polaroid.vacia::before{content:"Tu foto aquí";display:grid;place-items:center;aspect-ratio:1;background:#eadfc6;color:var(--oro);font-style:italic}
+
+/* Cierre */
+.cierre{padding-bottom:7rem}
+.cierre .frase{color:var(--vino);font-size:1.9rem;margin-bottom:1.2rem}
+.cierre::before{content:"❦";display:block;color:var(--oro);font-size:2rem;margin-bottom:1.2rem}
+
+/* Aparición */
+.reveal{opacity:0;transform:translateY(14px);transition:opacity 1s ease,transform 1s ease}
+.polaroid.reveal{transform:translateY(14px) rotate(var(--giro,0deg))}
+.reveal.visto{opacity:1;transform:none}
+.polaroid.reveal.visto{transform:rotate(var(--giro,0deg))}
+@media (prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none;transition:none}
+  .polaroid.reveal{transform:rotate(var(--giro,0deg))}
+  html{scroll-behavior:auto}.portada{transition:none}
+}
+@media (min-width:700px){.galeria{grid-template-columns:repeat(3,1fr)}section{max-width:760px}}
